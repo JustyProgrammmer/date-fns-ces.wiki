@@ -1,4 +1,4 @@
-# Task #1. Choose an open-source project
+# Choose an open-source project
 
 # [date-fns](https://github.com/date-fns/date-fns)
 
