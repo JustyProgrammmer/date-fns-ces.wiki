@@ -19,7 +19,7 @@ The repository count with 33.4k starts on GitHub and 1.7k forks.
 
 **CODE FREQUENCY OVER HISTORY**
 
-![Untitled](Task%20#1%20Choose%20an%20open-source%20project%2084d589158b334239a60ab36085c63300/Untitled%202.png)
+![img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/d5ac656b-9d61-4668-b7d3-f75154387dee)
 
 ### HOW IMPORTANT IS IT?
 
