@@ -36,7 +36,7 @@ NPM of date-fsn in 24th February to 1st March 2024
 
 The main usage of this library is to manipulate dates.
 
-Below is a list of some of the whys:
+Below are some motivations for using date-fn:
   1. Modular;
   2. Native Date
   3. Immutable & Pure
