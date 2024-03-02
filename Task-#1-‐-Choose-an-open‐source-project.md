@@ -28,7 +28,7 @@ The facility to manipulate dates that this library provides is crucial for the c
 
 ![img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/49df9be4-29ac-4eb7-a710-2130af7d6ba6)
 
-NPM of date-fsn in 24th February to 1st March 2024 
+NPM of date-fn in 24th February to 1st March 2024 
 
 ### WHAT IS IT GOOD FOR?
 
