@@ -64,7 +64,7 @@ Yes, the project is currently in maintenance/evolution phase, to date (02/03/202
 
 At the moment there are 508, which may not be so much compared to other projects.
 
-### Is the community active?
+### IS THE COMMUNITY ACTIVE?
 
 Date-fn has an active community in which discussions are held on various topics related to the project.
 
