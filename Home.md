@@ -27,7 +27,7 @@ This library is well-known in the Javascript community and it frequently has mor
 
 The facility to manipulate dates that this library provides is crucial for the creation and maintainability of new websites and applications that involve date dynamics using Javascript.
 
-![NPM of date-fsn in 24th February to 1st March 2024 ](Task%20#1%20Choose%20an%20open-source%20project%2084d589158b334239a60ab36085c63300/Untitled%203.png)
+![img4](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/d0d14bed-1316-4e67-9bab-8a600308413d)
 
 NPM of date-fsn in 24th February to 1st March 2024 
 
