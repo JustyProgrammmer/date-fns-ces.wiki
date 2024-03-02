@@ -70,4 +70,9 @@ Date-fn has an active community in which discussions are held on various topics 
 
 ![image](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/2a404694-04cf-41f5-9b6b-509871388d5b)
 
+### LATEST COMMITS
+
+On the presentation page of the release of the latest lib version (date-fn v3.0.0) released on Dec 18, 2023, the last commitment for the next releases was the release of v4 (The content can be found in the last section of the page with the title "v4 and beyond".)
+
+[Last Release - date-fn v3.0.0](https://blog.date-fns.org/v3-is-out/)
 
