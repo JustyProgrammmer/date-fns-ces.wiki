@@ -4,7 +4,8 @@
 
 ### WHAT IS DATE-FNS?
 
-Date-fns is a library written in typescript that provides an easy way to manipulate dates using Javascript. 
+Date-fns is a library written in typescript that provides an easy way to manipulate dates using Javascript.
+Date-fns provides the most comprehensive, yet simple and consistent toolset for manipulating JavaScript dates in a browser & Node.js.
 
 ### HOW ALIVE THE PROJECT IS?
 
