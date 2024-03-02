@@ -1,5 +1,3 @@
-# Choose an open-source project
-
 # [date-fns](https://github.com/date-fns/date-fns)
 
 ### WHAT IS DATE-FNS?
