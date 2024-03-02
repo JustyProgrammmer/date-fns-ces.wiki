@@ -11,7 +11,7 @@ Date-fns is a library written in typescript that provides an easy way to manipul
 Created in 2014, it has more than 200 functionalities and an activity community with 379 contributors until 02nd March.
 The repository count with 33.4k starts on GitHub and 1.7k forks.
 
-![Untitled](Task%20#1%20Choose%20an%20open-source%20project%2084d589158b334239a60ab36085c63300/Untitled.png)
+![img1](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/a0742779-63d2-430a-b89f-7f46d6c37b01)
 
 **ISSUES IN THE LAST MONTH**
 
