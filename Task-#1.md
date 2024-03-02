@@ -38,17 +38,17 @@ The main usage of this library is to manipulate dates.
 
 Below are some motivations for using date-fn:
   1. Modular;
-  2. Native Date
-  3. Immutable & Pure
-  4. TypeScript & Flow
-  5. FP (Functional Programming)
-  6. I18n
-  7. Consistent
-  8. Reliable
-  9. Simple
-  10. Fast
-  11. Docs
-  12. Frequent updates
+  2. Native Date;
+  3. Immutable & Pure;
+  4. TypeScript & Flow;
+  5. FP (Functional Programming);
+  6. I18n;
+  7. Consistent;
+  8. Reliable;
+  9. Simple;
+  10. Fast;
+  11. Docs;
+  12. Frequent updates.
 
 You can convert your date into other formats. Get easily the day, month, year, and others. It is also possible to convert between different timezones, and so on. The library has more than 200 functionalities, all related to date manipulation.
 
