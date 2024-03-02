@@ -64,7 +64,7 @@ At the moment there are 508, which may not be so much compared to other projects
 
 ### IS THE COMMUNITY ACTIVE?
 
-Date-fn has an active community in which discussions are held on various topics related to the project.
+Date-fn has an active community ([discussions](https://github.com/orgs/date-fns/discussions)) in which discussions are held on various topics related to the project.
 
 ![image](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/2a404694-04cf-41f5-9b6b-509871388d5b)
 
