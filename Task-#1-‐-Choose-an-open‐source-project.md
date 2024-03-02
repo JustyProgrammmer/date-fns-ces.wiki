@@ -56,7 +56,7 @@ date-fns is 100% created using TypeScript.
 
 ### IS THE PROJECT IN A DEVELOPMENT PHASE OR A MAINTENANCE/EVOLUTION PHASE?
 
-Yes, the project is currently in maintenance/evolution phase, to date (02/03/2024), their last release was date-fn v3.0.0 released on Dec 18, 2023.
+The project is currently in maintenance/evolution phase, to date (02/03/2024), their last release was date-fn v3.0.0 released on Dec 18, 2023.
 
 ### ARE THERE MANY ISSUES TO FIX?
 
