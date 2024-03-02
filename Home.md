@@ -11,15 +11,15 @@ Date-fns is a library written in typescript that provides an easy way to manipul
 Created in 2014, it has more than 200 functionalities and an activity community with 379 contributors until 02nd March.
 The repository count with 33.4k starts on GitHub and 1.7k forks.
 
-![img1](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/a0742779-63d2-430a-b89f-7f46d6c37b01)
+![img4](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/04d73ef4-678a-4d99-b509-15f94687946d)
 
 **ISSUES IN THE LAST MONTH**
 
-![img2](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/2ec18027-ce71-4fde-87d8-928039a2804f)
+![img1](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/6a2f9314-af02-4014-8354-2b548407b2e0)
 
 **CODE FREQUENCY OVER HISTORY**
 
-![img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/d5ac656b-9d61-4668-b7d3-f75154387dee)
+![img2](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/df2ed070-7444-4b62-9bfa-e0bccb355af9)
 
 ### HOW IMPORTANT IS IT?
 
@@ -27,7 +27,7 @@ This library is well-known in the Javascript community and it frequently has mor
 
 The facility to manipulate dates that this library provides is crucial for the creation and maintainability of new websites and applications that involve date dynamics using Javascript.
 
-![img4](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/d0d14bed-1316-4e67-9bab-8a600308413d)
+![img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/49df9be4-29ac-4eb7-a710-2130af7d6ba6)
 
 NPM of date-fsn in 24th February to 1st March 2024 
 
