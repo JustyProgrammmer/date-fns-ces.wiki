@@ -34,10 +34,32 @@ NPM of date-fsn in 24th February to 1st March 2024
 
 ### WHAT IS IT GOOD FOR?
 
-The main usage of this library is to manipulate dates. 
+The main usage of this library is to manipulate dates.
+
+Below is a list of some of the whys:
+  1. Modular;
+  2. Native Date
+  3. Immutable & Pure
+  4. TypeScript & Flow
+  5. FP (Functional Programming)
+  6. I18n
+  7. Consistent
+  8. Reliable
+  9. Simple
+  10. Fast
+  11. Docs
+  12. Frequent updates
 
 You can convert your date into other formats. Get easily the day, month, year, and others. It is also possible to convert between different timezones, and so on. The library has more than 200 functionalities, all related to date manipulation.
 
 ### WHAT ARE THE TECHNOLOGIES INVOLVED?
 
 date-fns is 100% created using TypeScript.
+
+### IS THE PROJECT IN A DEVELOPMENT PHASE OR A MAINTENANCE/EVOLUTION PHASE?
+
+Yes, the project is currently in maintenance/evolution phase, to date (02/03/2024), their last release was date-fn v3.0.0 released on Dec 18, 2023.
+
+### ARE THERE MANY ISSUES TO FIX?
+
+At the moment there are 508, which may not be so much compared to other projects.
