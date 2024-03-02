@@ -15,7 +15,7 @@ The repository count with 33.4k starts on GitHub and 1.7k forks.
 
 **ISSUES IN THE LAST MONTH**
 
-![Untitled](Task%20#1%20Choose%20an%20open-source%20project%2084d589158b334239a60ab36085c63300/Untitled%201.png)
+![img2](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/2ec18027-ce71-4fde-87d8-928039a2804f)
 
 **CODE FREQUENCY OVER HISTORY**
 
