@@ -56,4 +56,4 @@ To guarantee the expected behavior and to respect the library contributing guide
 
 ![image](https://github.com/JustyProgrammmer/date-fns-ces/assets/63763269/c0dd78f3-94d0-4126-b6ce-d8f616084d6a)
 
-The change can be observed in the PR opened in the date-fns library https://github.com/date-fns/date-fns/pull/3779
+The change can be observed in the pull request opened in the date-fns library https://github.com/date-fns/date-fns/pull/3779
