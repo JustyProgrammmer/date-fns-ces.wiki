@@ -9,9 +9,7 @@ But for the example **isMatch('2023-04-2', 'yyyy-MM-dd')** it should return fals
 
 ## **Requirements**
 
-Node.js version 20+
-
-Optional: Use Ubuntu to run the project using npm.
+1. As a user, I want to be able to strictly validate the date string format compared to a given format pattern string.
 
 ## **Source code files**
 
@@ -20,6 +18,8 @@ Optional: Use Ubuntu to run the project using npm.
 2. src/isMatchStrictMode/test.ts
 
 ## **Design of the fix**
+
+System environment: Node.js version 20, Windows + WSL (Ubuntu 20), and date-fns v3.6
 
 To fix the issue the easier solution is to add another method that works with more specificity. 
 Instead of only checking if the date is valid the method will also check if the format is equal to the date string the user sent and we implemented this by comparing the size of both strings.
