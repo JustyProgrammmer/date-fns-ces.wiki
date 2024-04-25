@@ -13,7 +13,7 @@ The problem is centered on the way the parseISO function behaves when receiving 
 
 As explained previously in the problem description, the parseISO function returns dates with incorrect years when the input parameter for the year is passed with just two digits as shown in the image below:
 
-![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled.png)
+![issue#3763-img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/c901535d-76b0-4cc5-92c8-9cd3bbc28d49)
 
 Figure 1 - Testing the parseISO function with valid and invalid inputs - without the correction
 
@@ -27,13 +27,13 @@ E finalmente temos a terceira sessão, a qual aceita os formatos em dois dígito
 
 Após a correção os resultados para as entradas do teste acima foram corretamente processados tal como na imagem abaixo:
 
-![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled%201.png)
+![issue#3763-img4](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/e8be05dc-98c2-41e8-8332-fef5fa7a0875)
 
 Figure 1 - Testing the parseISO function with valid and invalid inputs - after correction
 
 Após a correção, a função passou a retornar datas com ano correto de acordo ao formato de ano de entrada YYYY.
 
-Since for the ISO specification valid partial input/output formats include only YYYY-MM-DD, YYYY-MM, and YYYY, the solution could be to consider years with less than 4 digits as a four-digit years, ex: 30 as 0030, 99 as 0099, 560 as 0560 and so on.
+Since for the ISO specification valid partial input/output formats include only YYYY-MM-DD, YYYY-MM, and YYYY, the solution could be to consider years with less than 4 digits as a four-digit year, ex: 30 as 0030, 99 as 0099, 560 as 0560 and so on.
 
 Neste caso, temos para uma entrada de ano 24 uma saída 0023-12-31T23:46:25.000Z uma hora atrás da data normal, que seria o mesmo que algo proximo de 0024-01-01T00:00:00.000Z.
 
@@ -41,7 +41,7 @@ Neste caso, temos para uma entrada de ano 24 uma saída 0023-12-31T23:46:25.000Z
 
 O principal problema com esta função foi a formal como ela trata as entradas. De acordo a própria documentação da função em **typescript**, as datas em string devem apenas ser representadas em formato **ISO 8601** completo ou parcial.
 
-![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled%202.png)
+![image](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/2b36fdd6-0d8b-416b-ac77-b63d2a053670)
 
 ### **Entendendo o padrão ISO 8601?**
 
@@ -105,11 +105,11 @@ Os diagramas abaixo mostram o fluxo antes e depois da correção.
 
 **Antes da correção:**
 
-![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled%203.png)
+![Captura de ecrã 2024-04-25 015242](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/ff624459-c2f4-4acc-ae8e-5fe4c6011f0d)
 
 **Depois da correção:**
 
-![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled%204.png)
+![Captura de ecrã 2024-04-25 015423](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/109fc799-59ba-4138-b8e9-1c38a990d4fa)
 
 Nesta ordem de ideia, a solução para o problema consiste em enviar cada parâmetro de string fornecido pelo utilizador seguindo o requisito definido como abaixo:
 
