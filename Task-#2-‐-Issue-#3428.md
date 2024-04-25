@@ -9,7 +9,7 @@ But for the example **isMatch('2023-04-2', 'yyyy-MM-dd')** it should return fals
 
 ## **Requirements**
 
-1. As a user, I want to be able to strictly validate the date string format compared to a given format pattern string.
+* As a user, I want to be able to strictly validate the date string format compared to a given format pattern string.
 
 ## **Source code files**
 
