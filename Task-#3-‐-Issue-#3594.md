@@ -63,4 +63,4 @@ function addYears<DateType extends Date>(
 
 ## **Submited Pull Request**
 
-A pull request was submitted on the project’s Github and can be found at [https://github.com/date-fns/date-fns/pull/3783](https://github.com/date-fns/date-fns/pull/3780).
+A pull request was submitted on the project’s Github and can be found at [https://github.com/date-fns/date-fns/pull/3783](https://github.com/date-fns/date-fns/pull/3783).
