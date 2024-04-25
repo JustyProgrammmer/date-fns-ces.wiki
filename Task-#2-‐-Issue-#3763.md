@@ -55,26 +55,26 @@ The basic ISO 8601 format for a date and time is as follows:
 
 Where:
 
-- `YYYY` represents the year with four digits (for example, 2024)
-- `MM` represents the month with two digits (for example, 04)
-- `DD` represents the day of the month with two digits (for example, 24)
-- `T` is a literal separator
-- `HH` represents the hour of the day with two digits (for example, 18)
-- `mm` represents the minutes with two digits (for example, 37)
-- `ss` represents the seconds with two digits (for example, 45)
-- `.sss` represents the milliseconds with up to three digits (optional)
-- `Z` indicates that the date and time are in UTC (Coordinated Universal Time)
+- `YYYY` represents the year with four digits (for example, 2024);
+- `MM` represents the month with two digits (for example, 04);
+- `DD` represents the day of the month with two digits (for example, 24);
+- `T` is a literal separator;
+- `HH` represents the hour of the day with two digits (for example, 18);
+- `mm` represents the minutes with two digits (for example, 37);
+- `ss` represents the seconds with two digits (for example, 45);
+- `.sss` represents the milliseconds with up to three digits (optional);
+- `Z` indicates that the date and time are in UTC (Coordinated Universal Time).
 
 ### **Full Formats for Function Inputs:**
 
 A full format in ISO 8601 includes **all components of the date and time**, separated by hyphens, colons, and a timezone identifier.
 
 - **Year:** Represented by four digits (for example, "2024").
-- **Month:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 12 (for example, "01" for January, "04" for April).
-- **Day:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 31 (for example, "01", "30").
-- **Hour:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 23 (for example, "09", "19").
-- **Minutes:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 59 (for example, "00", "30").
-- **Seconds:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 59 (for example, "00", "59").
+- **Month:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 12 (for example, "01" for January, "04" for April);
+- **Day:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 31 (for example, "01", "30");
+- **Hour:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 23 (for example, "09", "19");
+- **Minutes:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 59 (for example, "00", "30");
+- **Seconds:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 59 (for example, "00", "59");
 - **Time zone:** Represented by a valid timezone identifier (for example, "+01:00" for UTC+1, "-03:00" for UTC-3).
 
 **Example of a full format:**
@@ -85,17 +85,17 @@ A full format in ISO 8601 includes **all components of the date and time**, sepa
 
 The `parseISO(string)` function can also accept **incomplete formats** in ISO 8601, as long as they provide enough information to identify the date and time.
 
-- **Year:** *The year is the minimum component that the `parseISO(string)` function can interpret in an incomplete format.*
-- **Year and Month:** The function can infer the day as the first day of the month if not specified.
-- **Year, Month, and Day:** The function can infer the time, minutes, and seconds as default values (usually 00:00:00) if not specified.
+- **Year:** *The year is the minimum component that the `parseISO(string)` function can interpret in an incomplete format.*;
+- **Year and Month:** The function can infer the day as the first day of the month if not specified;
+- **Year, Month, and Day:** The function can infer the time, minutes, and seconds as default values (usually 00:00:00) if not specified;
 - **Year, Month, Day, and Hour:** The function can infer the minutes and seconds as default values (usually 00:00) if not specified.
 
 **Examples of incomplete formats:**
 
-- **Year:** "2024"
-- **Year and Month:** "2024-04"
-- **Year, Month, and Day:** "24 de abril de 2024"
-- **Year, Month, Day, and Hour:** "2024-04-24T19"
+- **Year:** "2024";
+- **Year and Month:** "2024-04;
+- **Year, Month, and Day:** "24 de abril de 2024;
+- **Year, Month, Day, and Hour:** "2024-04-24T19".
 
 ## **Adopted Solution**
 
