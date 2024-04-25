@@ -113,7 +113,7 @@ The diagrams below show the flow before and after the correction.
 
 In this order of ideas, the solution to the problem consists of sending each string parameter provided by the user following the requirement defined as below:
 
-- *As a user, I want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two, or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450);*
+- *As a user, I want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two, or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450).*
 
 Once the minimum input for the ISO specification is the **Year**, thus, passing it as a number of 1, 2, or 3 digits is a way to simplify how the inputs are passed. In this way, by sending the entry 30 it is now considered as year 0030 thus returning a date with an expected year **0030-01-01T00:00:00.000Z**.
 
