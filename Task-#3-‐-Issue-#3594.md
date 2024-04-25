@@ -7,7 +7,7 @@ The problem is in the addYears function that can return different years offset d
 
 ## **Technologies and versions**
 
-**SO**: Ubuntu 20.04.6 LTS in WSL2 inside Windows 11; 
+**SO**: Ubuntu 20.04.6 LTS in WSL2 inside Windows 11;
 
 **Language**: Typescript v5.3.3;
 
@@ -17,7 +17,7 @@ The problem is in the addYears function that can return different years offset d
 
 **Lib**: date-fns v3.
 
-## Functioning of the parseISO function without the correction
+## Functioning of the addYears function without the correction
 
 As explained previously in the problem description, the addYears gives different results depending on system timezone.
 
