@@ -117,11 +117,11 @@ In this order of ideas, the solution to the problem consists of sending each str
 
 Once the minimum input for the ISO specification is the **Year**, thus, passing it as a number of 1, 2, or 3 digits is a way to simplify how the inputs are passed. In this way, by sending the entry 30 it is now considered as year 0030 thus returning a date with an expected year **0030-01-01T00:00:00.000Z**.
 
-Some documentation and tools consider entries 30, 9, 980, …, as completely invalid entries (an example is the test on the link: **[https://go.dev/play/p/L8_zo40vNNA**](https://go.dev/play/p/L8_zo40vNNA**) that presents a similar code in **Go** language), however in the **date-fns** lib for javascript, more flexible but non-standardized (not fully in line with the ISO standard) ways of passing these entries have been implemented.
+Some documentation and tools consider entries 30, 9, 980, …, as completely invalid entries (an example is the test on the link: [Test in Go Lang](https://go.dev/play/p/L8_zo40vNNA) that presents a similar code in **Go** language), however in the [date-fns](https://date-fns.org/) lib for javascript, more flexible but non-standardized (not fully in line with the ISO standard) ways of passing these entries have been implemented.
 
 ## **Source code files**
 
-The files modified in resolving this issue are:
+The files modified to resolve this issue are:
 
 - src/parseISO/index.ts - Where the implementation of the **parseISO** function is located;
 - src/parseISO/test.ts - Where the tests related to said function are located.
@@ -159,9 +159,9 @@ function splitDateString(dateString: string): DateString {
     timeString = array[0];
   } else {
     dateStrings.date = array[0];
-    **const date = array[0];**
-    **if (date.length < 4) dateStrings.date = addLeadingZeros(date);**
-    **else dateStrings.date = array[0];**
+    const date = array[0];
+    if (date.length < 4) dateStrings.date = addLeadingZeros(date);
+    else dateStrings.date = array[0];
     timeString = array[1];
     if (patterns.timeZoneDelimiter.test(dateStrings.date)) {
       dateStrings.date = dateString.split(patterns.timeZoneDelimiter)[0];
