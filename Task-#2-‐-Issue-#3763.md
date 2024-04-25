@@ -141,7 +141,7 @@ function addLeadingZeros(year: string) {
 }
 ```
 
-and it was called inside the **splitDateString** function in the part highlighted in orange:
+and it was called inside the **splitDateString** function:
 
 ```tsx
 function splitDateString(dateString: string): DateString {
@@ -159,9 +159,9 @@ function splitDateString(dateString: string): DateString {
     timeString = array[0];
   } else {
     dateStrings.date = array[0];
-    const date = array[0];
-    if (date.length < 4) dateStrings.date = addLeadingZeros(date);
-    else dateStrings.date = array[0];
+   _ const date = array[0];_
+    _if (date.length < 4) dateStrings.date = addLeadingZeros(date);_
+    _else dateStrings.date = array[0];_
     timeString = array[1];
     if (patterns.timeZoneDelimiter.test(dateStrings.date)) {
       dateStrings.date = dateString.split(patterns.timeZoneDelimiter)[0];
