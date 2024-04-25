@@ -9,6 +9,16 @@ The problem is centered on the way the parseISO function behaves when receiving 
 - As a user, i want to be able to pass to the parseISO function, dates in full formats (YYYY-MM-DDTHH:mm:ss) or partial formats (YYYY-MM-DD, YYYY-MM, YYYY);
 - As a user, i want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450).
 
+## **Technologies and versions**
+
+**SO**: Ubuntu 20.04.6 LTS in WSL2 inside Windows 11; 
+
+**Language**: Typescript v5.3.3;
+
+**Runtime**: Node.js v20.12.2;
+
+**Package Manager**: npm v10.5.0.
+
 ## Functioning of the parseISO function without the correction
 
 As explained previously in the problem description, the parseISO function returns dates with incorrect years when the input parameter for the year is passed with just two digits as shown in the image below:
