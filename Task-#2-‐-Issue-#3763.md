@@ -19,7 +19,7 @@ The problem is centered on the way the parseISO function behaves when receiving 
 
 **Package Manager**: npm v10.5.0;
 
-**Lib**: [date-fns v3](https://blog.date-fns.org/v3-is-out/).
+**Lib**: date-fns v3.
 
 ## Functioning of the parseISO function without the correction
 
