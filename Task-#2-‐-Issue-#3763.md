@@ -2,7 +2,7 @@
 
 ## **Issue Description**
 
-The problem is centered on the way the parseISO function behaves when receiving date parameters in incomplete format in this case two-digit year. Passing these values as years, the final result is a date with incorrect years such as **3000-01-01T00:00:00.000Z** for input **30**, **2300-01-01T00:00:00.000Z** for **23**, and **7500-01-01T00:00:00.000Z** for **75**. The normal behavior would be like **30** ⇒ **0030-01-01T00:00:00.000Z**, that is, a date with year 30.
+The parseISO function has a problem caused by the way it interprets input parameters in the context of the ISO standard when receiving date parameters in incomplete format, in this case, two-digit year. Passing these values as years, the final result is a date with incorrect years such as **3000-01-01T00:00:00.000Z** for input **30**, **2300-01-01T00:00:00.000Z** for **23**, and **7500-01-01T00:00:00.000Z** for **75**. The normal behavior would be like **30** as input and **0030-01-01T00:00:00.000Z** as a result, that is, a date with year 30, just like it works for inputs like 0020, 0009, 0596 that return dates with these numbers in the year component, ex: 0020 => 0020-01-01T00:00:00.000Z.
 
 ## **Requirements**
 
