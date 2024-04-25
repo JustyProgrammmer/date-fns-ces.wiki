@@ -1,134 +1,123 @@
-# Fix the parseISO function to display dates with correct years (#3763)
 
-## **Issue Description**
-
-The parseISO function has a problem caused by the way it interprets input parameters in the context of the ISO standard when receiving date parameters in incomplete format, in this case, two-digit year. Passing these values as years, the final result is a date with incorrect years such as **3000-01-01T00:00:00.000Z** for input **30**, **2300-01-01T00:00:00.000Z** for **23**, and **7500-01-01T00:00:00.000Z** for **75**. The normal behavior would be like **30** as input and **0030-01-01T00:00:00.000Z** as a result, that is, a date with year 30, just like it works for inputs like 0020, 0009, 0596 that return dates with these numbers in the year component, ex: 0020 => 0020-01-01T00:00:00.000Z.
-
-## **Requirements**
-
-- As a user, i want to be able to pass to the parseISO function, dates in full formats (YYYY-MM-DDTHH:mm:ss) or partial formats (YYYY-MM-DD, YYYY-MM, YYYY);
-- As a user, i want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450);
-
-## Functioning of the parseISO function without the correction
 
 As explained previously in the problem description, the parseISO function returns dates with incorrect years when the input parameter for the year is passed with just two digits as shown in the image below:
 
+![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled.png)
+
 ![issue#3763-img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/c901535d-76b0-4cc5-92c8-9cd3bbc28d49)
 
-Figure 1 - Testing the parseISO function with valid and invalid inputs - without the correction
+In the image above, tests were conducted with the inputs 5, 125, 999, and 10000, which return "Invalid Date" as shown in the first session of the output. This means that the library is not sure which date format to use for these inputs.
 
-Na imagem acima foram feitos os testes com as entradas 5, 125, 999 e 10000 os quais retornam “Invalid Date” como mostra a primeira sessão do output. Isto significa que a lib não sabe ao certo qual format de data usar nestas entradas.
+Additionally, we have a second session which presents results for valid inputs, in this case for the inputs 0001, 0030, 0090, 2014-02-11T11:30:30, which return correct results. **It is noteworthy that in this test the returns are an hour behind the normal date but this does not influence the result due to the universal format**.
 
-Adicionalmente temos uma segunda sessão a qual apresenta resultados para entradas válidas no caso para as entradas 0001, 0030, 0090, 2014-02-11T11:30:30 os quais retornam resultados corrects. **De realçar que neste teste os retornos estão a uma hora atrás da data normal porém não influencia no resultado de devido ao format universal**.
-
-E finalmente temos a terceira sessão, a qual aceita os formatos em dois dígitos porém retorna resultados inesperado. Exemplos de entrada: 01, 30, 99, 24, retornam resultandos de datas com ano fora do esperado *2300-12-31T23:00:00.000Z.*
+And finally, we have the third session, which accepts formats in two digits but returns unexpected results. Input examples: 01, 30, 99, 24, return date results with the year out of the expected *2300-12-31T23:00:00.000Z.*
 
 ## ParseISO function working after correction
 
-Após a correção os resultados para as entradas do teste acima foram corretamente processados tal como na imagem abaixo:
+After the correction, the results for the inputs of the above test were correctly processed as shown in the image below:
 
 ![issue#3763-img4](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/e8be05dc-98c2-41e8-8332-fef5fa7a0875)
 
 Figure 1 - Testing the parseISO function with valid and invalid inputs - after correction
 
-Após a correção, a função passou a retornar datas com ano correto de acordo ao formato de ano de entrada YYYY.
+After the correction, the function started to return dates with the correct year according to the input year format YYYY.
 
-Since for the ISO specification valid partial input/output formats include only YYYY-MM-DD, YYYY-MM, and YYYY, the solution could be to consider years with less than 4 digits as a four-digit year, ex: 30 as 0030, 99 as 0099, 560 as 0560 and so on.
+Since for the ISO specification valid partial input/output formats include only YYYY-MM-DD, YYYY-MM, and YYYY, the solution could be to consider years with less than 4 digits as four-digit years, ex: 30 as 0030, 99 as 0099, 560 as 0560 and so on.
 
-Neste caso, temos para uma entrada de ano 24 uma saída 0023-12-31T23:46:25.000Z uma hora atrás da data normal, que seria o mesmo que algo proximo de 0024-01-01T00:00:00.000Z.
+In this case, we have for a year input of 24 an output of 0023-12-31T23:46:25.000Z one hour behind the normal date, which would be the same as something close to 0024-01-01T00:00:00.000Z.
 
 ## Design of the fix
 
-O principal problema com esta função foi a formal como ela trata as entradas. De acordo a própria documentação da função em **typescript**, as datas em string devem apenas ser representadas em formato **ISO 8601** completo ou parcial.
+The main problem with this function was the way it handles the inputs. According to the function's own documentation in **typescript**, date strings should only be represented in full or partial **ISO 8601** format.
 
 ![image](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/2b36fdd6-0d8b-416b-ac77-b63d2a053670)
 
-### **Entendendo o padrão ISO 8601?**
+## **Understanding the ISO 8601 standard**
 
 The ISO standard helps remove doubts that can result from the various day–date conventions, cultures, and time zones that impact a global operation. It gives a way of presenting dates and times that is clearly defined and understandable to both people and machines.
 
-A função `parseISO(string)` espera uma string no formato ISO 8601 como entrada. O formato ISO 8601 é um formato padrão internacional para representar datas e horas. Ele é frequentemente usado em trocas de dados entre sistemas de software.
+The `parseISO(string)` function expects a string in the ISO 8601 format as input. The ISO 8601 format is a standard international format for representing dates and times. It is often used in data exchanges between software systems.
 
-O formato ISO 8601 básico para uma data e hora é o seguinte:
+The basic ISO 8601 format for a date and time is as follows:
 
 `YYYY-MM-DDTHH:mm:ss.sssZ`
 
-Onde:
+Where:
 
-- `YYYY` representa o ano com quatro dígitos (por exemplo, 2024)
-- `MM` representa o mês com dois dígitos (por exemplo, 04)
-- `DD` representa o dia do mês com dois dígitos (por exemplo, 24)
-- `T` é um separador literal
-- `HH` representa a hora do dia com dois dígitos (por exemplo, 18)
-- `mm` representa os minutos com dois dígitos (por exemplo, 37)
-- `ss` representa os segundos com dois dígitos (por exemplo, 45)
-- `.sss` representa os milissegundos com até três dígitos (opcional)
-- `Z` indica que a data e hora estão em UTC (Tempo Universal Coordenado)
+- `YYYY` represents the year with four digits (for example, 2024)
+- `MM` represents the month with two digits (for example, 04)
+- `DD` represents the day of the month with two digits (for example, 24)
+- `T` is a literal separator
+- `HH` represents the hour of the day with two digits (for example, 18)
+- `mm` represents the minutes with two digits (for example, 37)
+- `ss` represents the seconds with two digits (for example, 45)
+- `.sss` represents the milliseconds with up to three digits (optional)
+- `Z` indicates that the date and time are in UTC (Coordinated Universal Time)
 
-### **Formatos Completos para entradas da função:**
+### **Full Formats for Function Inputs:**
 
-Um formato completo no ISO 8601 inclui **todos os componentes da data e hora**, separados por hifens, dois pontos e identificador de fuso horário.
+A full format in ISO 8601 includes **all components of the date and time**, separated by hyphens, colons, and a timezone identifier.
 
-- **Ano:** Representado por quatro dígitos (por exemplo, "2024").
-- **Mês:** Representado por dois dígitos (com zeros à esquerda, se necessário), variando de 01 a 12 (por exemplo, "01" para janeiro, "04" para abril).
-- **Dia:** Representado por dois dígitos (com zeros à esquerda, se necessário), variando de 01 a 31 (por exemplo, "01", "30").
-- **Hora:** Representada por dois dígitos (com zeros à esquerda, se necessário), variando de 00 a 23 (por exemplo, "09", "19").
-- **Minutos:** Representados por dois dígitos (com zeros à esquerda, se necessário), variando de 00 a 59 (por exemplo, "00", "30").
-- **Segundos:** Representados por dois dígitos (com zeros à esquerda, se necessário), variando de 00 a 59 (por exemplo, "00", "59").
-- **Fuso horário:** Representado por um identificador de fuso horário válido (por exemplo, "+01:00" para UTC+1, "-03:00" para UTC-3).
+- **Year:** Represented by four digits (for example, "2024").
+- **Month:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 12 (for example, "01" for January, "04" for April).
+- **Day:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 31 (for example, "01", "30").
+- **Hour:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 23 (for example, "09", "19").
+- **Minutes:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 59 (for example, "00", "30").
+- **Seconds:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 59 (for example, "00", "59").
+- **Time zone:** Represented by a valid timezone identifier (for example, "+01:00" for UTC+1, "-03:00" for UTC-3).
 
-**Exemplo de formato completo:**
+**Example of a full format:**
 
 2024-04-24T19:16:00+01:00
 
-### **Formatos Incompletos para entradas da função:**
+### **Incomplete Formats for Function Inputs:**
 
-A função `parseISO(string)` também pode aceitar **formatos incompletos** no ISO 8601, desde que forneçam informações suficientes para identificar a data e hora.
+The `parseISO(string)` function can also accept **incomplete formats** in ISO 8601, as long as they provide enough information to identify the date and time.
 
-- **Ano:** *O ano é o componente mínimo que a função `parseISO(string)` pode interpretar em um formato incompleto.*
-- **Ano e mês:** A função pode inferir o dia como o primeiro dia do mês se não for especificado.
-- **Ano, mês e dia:** A função pode inferir a hora, minutos e segundos como valores padrão (geralmente 00:00:00) se não forem especificados.
-- **Ano, mês, dia e hora:** A função pode inferir os minutos e segundos como valores padrão (geralmente 00:00) se não forem especificados.
+- **Year:** *The year is the minimum component that the `parseISO(string)` function can interpret in an incomplete format.*
+- **Year and Month:** The function can infer the day as the first day of the month if not specified.
+- **Year, Month, and Day:** The function can infer the time, minutes, and seconds as default values (usually 00:00:00) if not specified.
+- **Year, Month, Day, and Hour:** The function can infer the minutes and seconds as default values (usually 00:00) if not specified.
 
-**Exemplos de formatos incompletos:**
+**Examples of incomplete formats:**
 
-- **Ano:** "2024"
-- **Ano e mês:** "2024-04"
-- **Ano, mês e dia:** "2024-04-24"
-- **Ano, mês, dia e hora:** "2024-04-24T19"
+- **Year:** "2024"
+- **Year and Month:** "2024-04"
+- **Year, Month, and Day:** "24 de abril de 2024"
+- **Year, Month, Day, and Hour:** "2024-04-24T19"
 
-## **Solução adoptada**
+## **Adopted Solution**
 
-A nossa solução segue estritamente a especificação do padrão ISO apresentado anteriormente, por isso, tal como explicado muito bem acima, nos **formatos incompletos para as entradas da função**, para uma melhor clareza na inferência das datas, o componente mínimo para que a função parseISO(string) possa inferir resultados correctos é o **Ano (YYYY)**. Deste modo as outras componentes podem ser inferidas com base nos seus primeiros valores. Ex: 2024, teremos o mês de janeiro e o dia **1 (2024-01-01)**.
+Our solution strictly follows the ISO standard specification presented earlier, so, as very well explained above, in the **incomplete formats for function inputs**, for better clarity in date inference, the minimum component for the parseISO(string) function to infer correct results is the **Year (YYYY)**. In this way the other components can be inferred based on their initial values. Ex: 2024, we will have the month of January and day **1 (1 de janeiro de 2024)**.
 
-Os diagramas abaixo mostram o fluxo antes e depois da correção.
+The diagrams below show the flow before and after the correction.
 
-**Antes da correção:**
+**Before the correction:**
 
 ![Captura de ecrã 2024-04-25 015242](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/ff624459-c2f4-4acc-ae8e-5fe4c6011f0d)
 
-**Depois da correção:**
+**After correction:**
 
 ![Captura de ecrã 2024-04-25 015423](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/109fc799-59ba-4138-b8e9-1c38a990d4fa)
 
-Nesta ordem de ideia, a solução para o problema consiste em enviar cada parâmetro de string fornecido pelo utilizador seguindo o requisito definido como abaixo:
+In this order of ideas, the solution to the problem consists of sending each string parameter provided by the user following the requirement defined as below:
 
-- *As a user, i want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450);*
+- *As a user, I want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two, or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450);*
 
-Uma véz que para a especificação ISO a entrada mínima é o **Ano**, logo, passar o mesmo como um número de 1, 2 ou 3 dígitos, é uma forma de simplificar a maneira como os inputs são passados. Deste modo, ao enviar a entrada 30 a mesma passa a ser considerada como ano 0030 retornando assim uma data com ano esperado **0030-01-01T00:00:00.000Z**.
+Once the minimum input for the ISO specification is the **Year**, thus, passing it as a number of 1, 2, or 3 digits is a way to simplify how the inputs are passed. In this way, by sending the entry 30 it is now considered as year 0030 thus returning a date with an expected year **0030-01-01T00:00:00.000Z**.
 
-Algumas documentações e ferramentas consideram as entradas 30, 9, 980, …, como entradas completamente inválidas (um exemplo é o teste no link: **[https://go.dev/play/p/L8_zo40vNNA](https://go.dev/play/p/L8_zo40vNNA)** que apresenta um código semelhante na linguagem **Go**), porém na lib **date-fns** para javascript, implementou-se formas mais flexíveis porém não padronizadas (não totalmente de acordo ao padrão ISO) de passar estas entradas.
+Some documentation and tools consider entries 30, 9, 980, …, as completely invalid entries (an example is the test on the link: **[https://go.dev/play/p/L8_zo40vNNA**](https://go.dev/play/p/L8_zo40vNNA**) that presents a similar code in **Go** language), however in the **date-fns** lib for javascript, more flexible but non-standardized (not fully in line with the ISO standard) ways of passing these entries have been implemented.
 
 ## **Source code files**
 
-Os arquivos modificados na resolução desta issue são:
+The files modified in resolving this issue are:
 
-- src/parseISO/index.ts - Onde está localizado a implementação da função **parseISO**;
-- src/parseISO/test.ts - Onde estão localizados os testes referentes a referida função.
+- src/parseISO/index.ts - Where the implementation of the **parseISO** function is located;
+- src/parseISO/test.ts - Where the tests related to said function are located.
 
 ## **Fix source code**
 
-Para resolver o problema reportado foi foi implementado uma função que adiciona os zeros a esquerda de anos de entradas com menos de 4 dígitos:
+To solve the reported problem, a function was implemented that adds zeros to the left of entry years with less than 4 digits:
 
 ```tsx
 function addLeadingZeros(year: string) {
@@ -141,7 +130,7 @@ function addLeadingZeros(year: string) {
 }
 ```
 
-e a mesma foi chamada dentro da função **splitDateString** no trecho destacado a laranja:
+and it was called inside the **splitDateString** function in the part highlighted in orange:
 
 ```tsx
 function splitDateString(dateString: string): DateString {
@@ -185,6 +174,10 @@ function splitDateString(dateString: string): DateString {
   return dateStrings;
 }
 ```
+
+**Unit Test Results**
+
+![Captura de ecrã 2024-04-24 220433](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/283dfd7b-2656-435f-bc85-dcc59bb5a065)
 
 ## **Submit the fix**
 
