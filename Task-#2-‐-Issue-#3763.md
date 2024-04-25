@@ -1,10 +1,21 @@
+# Fix the parseISO function to display dates with correct years (#3763)
 
+## **Issue Description**
+
+The problem is centered on the way the parseISO function behaves when receiving date parameters in incomplete format in this case two-digit year. Passing these values as years, the final result is a date with incorrect years such as **3000-01-01T00:00:00.000Z** for input **30**, **2300-01-01T00:00:00.000Z** for **23**, and **7500-01-01T00:00:00.000Z** for **75**. The normal behavior would be like **30** ⇒ **0030-01-01T00:00:00.000Z**, that is, a date with year 30.
+
+## **Requirements**
+
+- As a user, i want to be able to pass to the parseISO function, dates in full formats (YYYY-MM-DDTHH:mm:ss) or partial formats (YYYY-MM-DD, YYYY-MM, YYYY);
+- As a user, i want to be able to pass dates in partial format (YYYY) to the parseISO function, using one, two or three digits for the year (ex: 20 as an option to 0020, 1 as an option to 0001 or 450 as an option to 0450);
+
+## Functioning of the parseISO function without the correction
 
 As explained previously in the problem description, the parseISO function returns dates with incorrect years when the input parameter for the year is passed with just two digits as shown in the image below:
 
-![Untitled](Fix%20the%20parseISO%20function%20to%20display%20dates%20with%20co%2092bb0a14590543eb8d19e8975e1ad487/Untitled.png)
-
 ![issue#3763-img3](https://github.com/JustyProgrammmer/date-fns-ces/assets/34056459/c901535d-76b0-4cc5-92c8-9cd3bbc28d49)
+
+Figure 1 - Testing the parseISO function with valid and invalid inputs - without the correction
 
 In the image above, tests were conducted with the inputs 5, 125, 999, and 10000, which return "Invalid Date" as shown in the first session of the output. This means that the library is not sure which date format to use for these inputs.
 
