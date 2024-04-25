@@ -69,7 +69,7 @@ Where:
 
 A full format in ISO 8601 includes **all components of the date and time**, separated by hyphens, colons, and a timezone identifier.
 
-- **Year:** Represented by four digits (for example, "2024").
+- **Year:** Represented by four digits (for example, "2024");
 - **Month:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 12 (for example, "01" for January, "04" for April);
 - **Day:** Represented by two digits (with leading zeros if necessary), ranging from 01 to 31 (for example, "01", "30");
 - **Hour:** Represented by two digits (with leading zeros if necessary), ranging from 00 to 23 (for example, "09", "19");
