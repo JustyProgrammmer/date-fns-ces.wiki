@@ -129,6 +129,10 @@ In this order of ideas, the solution to the problem consists of sending each str
 
 Once the minimum input for the ISO specification is the **Year**, thus, passing it as a number of 1, 2, or 3 digits is a way to simplify how the inputs are passed. In this way, by sending the entry 30 it is now considered as year 0030 thus returning a date with an expected year **0030-01-01T00:00:00.000Z**.
 
+**Why avoid sending years in YY format, for the context of the ISO standard**
+
+Using years in the YY format can lead to ambiguity problems, as due to the lack of context the interpretation of these two digits could represent a day, month or the last two digits of the year and in the case of representing the last two digits of the year, in certain cases there would be even more ambiguity since for a year given as 18, one developer could consider 1918 and another could expect 2018 so using all entries in the YYYY format helps resolve these possible future complications.
+
 Some documentation and tools consider entries 30, 9, 980, …, as completely invalid entries (an example is the test on the link: [Test in Go Lang](https://go.dev/play/p/L8_zo40vNNA) that presents a similar code in **Go** language), however in the [date-fns](https://date-fns.org/) lib for javascript, more flexible but non-standardized (not fully in line with the ISO standard) ways of passing these entries have been implemented.
 
 ## **Source code files**
