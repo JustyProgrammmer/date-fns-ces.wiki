@@ -60,6 +60,12 @@ function addYears<DateType extends Date>(
 }
 ```
 
+## **Unit tests**
+![img_1.png](img_1.png)
+
+## **Result**
+![img_2.png](img_2.png)
+![img_3.png](img_3.png)
 
 ## **Submited Pull Request**
 
