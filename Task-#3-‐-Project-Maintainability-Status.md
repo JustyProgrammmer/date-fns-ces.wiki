@@ -38,7 +38,7 @@ The community is very active and interested, which helps and facilitates the ent
 
 ### Feedback from maintainers
 
-This artifact also receives a **score of 5/5,** since after the issue was submitted, after a few days feedback and recommendations were given for at least 2 issues, to proceed with its resolution. In this way, the team values the effort of contributors and this is a positive point.
+This artifact also receives a **score of 5/5,** since after the issue was submitted, after a few days feedback and recommendations were given for at least 2 issues, to proceed with its resolution. In this way, the date-fn team values the effort of contributors and this is a positive point.
 
 ## **More recommendations**
 
