@@ -20,7 +20,7 @@ We will present considerations and suggestions about the following points:
 - Community support;
 - Feedback from maintainers.
 
-## Descrição das notas apresentadas
+## Description of the notes presented
 
 ### Documentation
 
