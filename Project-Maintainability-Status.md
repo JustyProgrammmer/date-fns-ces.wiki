@@ -7,7 +7,7 @@ Evaluation:
 | [#3763](https://github.com/JustyProgrammmer/date-fns-ces/wiki/Task-%233-%E2%80%90-Issue-%233763) | Fix the parseISO function | 5 | 3 | 5 | 4 |
 | [#3594](https://github.com/JustyProgrammmer/date-fns-ces/wiki/Task-%234-%E2%80%90-Issue-%233594) | Fix the addYears function | XX | XX | XX | XX | 
 
-#Considerations:
+# Considerations:
 
 Below we present the main considerations regarding the issue resolution process for contribution to the open source project commonly called date-fn.
 
